@@ -43,7 +43,8 @@
       "Bash(NODE_PATH=\"C:/Users/General/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules\" TARGET_URL=http://localhost:3013 node \"C:\\\\Users\\\\General\\\\AppData\\\\Local\\\\Temp\\\\playwright-test-onboarding-e2e.js\")",
       "Bash(PORT=3014 npm run *)",
       "Bash(curl -sf http://localhost:3014 -o /dev/null)",
-      "Bash(NODE_PATH=\"C:/Users/General/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules\" TARGET_URL=http://localhost:3014 node \"C:\\\\Users\\\\General\\\\AppData\\\\Local\\\\Temp\\\\playwright-test-categories-e2e.js\")"
+      "Bash(NODE_PATH=\"C:/Users/General/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules\" TARGET_URL=http://localhost:3014 node \"C:\\\\Users\\\\General\\\\AppData\\\\Local\\\\Temp\\\\playwright-test-categories-e2e.js\")",
+      "Bash(NODE_PATH=\"C:/Users/General/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules\" node *)"
     ]
   }
 }
