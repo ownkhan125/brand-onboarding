@@ -54,7 +54,10 @@
       "Bash(node \".claude/skills/playwright-skill/run.js\" scripts/playwright-political-submit.js)",
       "WebFetch(domain:nanolixdigitalwebsitecontent.vercel.app)",
       "Bash(curl *)",
-      "Bash(TARGET_URL=http://localhost:3000 node *)"
+      "Bash(TARGET_URL=http://localhost:3000 node *)",
+      "Bash(node *)",
+      "PowerShell(Get-NetTCPConnection *)",
+      "PowerShell(Stop-Process *)"
     ]
   }
 }

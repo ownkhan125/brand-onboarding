@@ -1,6 +1,10 @@
-import { uploadMedia } from "@/lib/ghl.mjs";
-
 export const runtime = "nodejs";
+
+// Logo upload endpoint. Validates the file and returns its metadata so the
+// LogoUpload component can persist name/size/type into the onboarding answers.
+// The file bytes themselves are not persisted anywhere on the server — the
+// filename is captured in the submission (Google Sheets + Brand Guide PDF) so
+// the design team can request the actual asset from the client separately.
 
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
 const ALLOWED = new Set([
@@ -26,24 +30,10 @@ export async function POST(request) {
     return Response.json({ ok: false, error: "unsupported_type", type: file.type }, { status: 415 });
   }
 
-  try {
-    const res = await uploadMedia(file, file.name);
-    const url = res?.url || res?.fileUrl || res?.link || res?.data?.url;
-    const fileId = res?.fileId || res?.id || res?._id || res?.data?.id;
-    return Response.json({
-      ok: true,
-      name: file.name,
-      size: file.size,
-      type: file.type || "application/octet-stream",
-      fileId,
-      url,
-      raw: res,
-    });
-  } catch (err) {
-    console.error("[/api/onboarding/upload] failed:", err.status, err.body || err.message);
-    return Response.json(
-      { ok: false, error: "ghl_upload_error", status: err.status || 500, detail: err.body || err.message },
-      { status: 502 }
-    );
-  }
+  return Response.json({
+    ok: true,
+    name: file.name,
+    size: file.size,
+    type: file.type || "application/octet-stream",
+  });
 }

@@ -1,35 +1,6 @@
-import { listCustomFields, upsertContact, postInboundWebhook } from "@/lib/ghl.mjs";
-import { CUSTOM_FIELDS, splitName } from "@/lib/onboarding/ghlFields.mjs";
+import { forwardToSheet, sheetsConfigured } from "@/lib/onboarding/googleSheets.mjs";
 
 export const runtime = "nodejs";
-
-// Cache the name->id map for the process lifetime. Custom fields don't
-// change often; a stale entry just means we re-fetch on next boot.
-let fieldIdCache = null;
-async function getFieldIdMap() {
-  if (fieldIdCache) return fieldIdCache;
-  const list = await listCustomFields();
-  const norm = (s) => String(s || "").trim().toLowerCase();
-  fieldIdCache = new Map(list.map((f) => [norm(f.name), f.id]));
-  return fieldIdCache;
-}
-
-function buildCustomFieldPayload(answers, idMap) {
-  const out = [];
-  const missing = [];
-  for (const spec of CUSTOM_FIELDS) {
-    const value = spec.extract(answers);
-    const empty = value == null || value === "" || (Array.isArray(value) && value.length === 0);
-    if (empty) continue;
-    const id = idMap.get(spec.name.trim().toLowerCase());
-    if (!id) {
-      missing.push(spec.name);
-      continue;
-    }
-    out.push({ id, field_value: value });
-  }
-  return { customFields: out, missing };
-}
 
 export async function POST(request) {
   let answers;
@@ -47,57 +18,38 @@ export async function POST(request) {
     );
   }
 
-  try {
-    const idMap = await getFieldIdMap();
-    const { customFields, missing } = buildCustomFieldPayload(answers, idMap);
-    if (missing.length) {
-      // Force cache refresh in case someone just provisioned fields.
-      fieldIdCache = null;
-      const refreshed = await getFieldIdMap();
-      const retry = buildCustomFieldPayload(answers, refreshed);
-      if (retry.missing.length) {
-        return Response.json(
-          { ok: false, error: "unmapped_fields", missing: retry.missing },
-          { status: 500 }
-        );
-      }
-      customFields.splice(0, customFields.length, ...retry.customFields);
-    }
-
-    const { firstName, lastName } = splitName(answers.fullName);
-    const contactPayload = {
-      firstName,
-      lastName,
-      email: String(answers.email).trim(),
-      phone: String(answers.phone).trim(),
-      companyName: answers.businessName || undefined,
-      website: answers.website || undefined,
-      source: "Nanolix Digital Brand Onboarding",
-      customFields,
-    };
-
-    const upsertRes = await upsertContact(contactPayload);
-    const contact = upsertRes?.contact || upsertRes?.data || upsertRes;
-    const contactId = contact?.id || contact?._id;
-
-    // Fire-and-log the inbound webhook — never block success on it.
-    let webhook = null;
-    try {
-      webhook = await postInboundWebhook({
-        contactId,
-        submittedAt: new Date().toISOString(),
-        answers,
-      });
-    } catch (e) {
-      webhook = { error: String(e) };
-    }
-
-    return Response.json({ ok: true, contactId, upsert: contact, webhook });
-  } catch (err) {
-    console.error("[/api/onboarding/submit] failed:", err.status, err.body || err.message);
+  if (!sheetsConfigured()) {
+    console.error("[/api/onboarding/submit] GOOGLESHEET_WEBAPP_URL is not set");
     return Response.json(
-      { ok: false, error: "ghl_error", status: err.status || 500, detail: err.body || err.message },
+      {
+        ok: false,
+        error: "sheets_not_configured",
+        detail: "GOOGLESHEET_WEBAPP_URL environment variable is missing",
+      },
+      { status: 500 }
+    );
+  }
+
+  const submittedAt = new Date().toISOString();
+  const sheet = await forwardToSheet(answers, { submittedAt });
+
+  if (!sheet.ok) {
+    console.error("[/api/onboarding/submit] Sheets forwarding failed:", sheet.error, sheet.body || "");
+    return Response.json(
+      {
+        ok: false,
+        error: "sheets_error",
+        status: sheet.status || 502,
+        detail: sheet.error,
+        sheet,
+      },
       { status: 502 }
     );
   }
+
+  return Response.json({
+    ok: true,
+    submittedAt,
+    sheet,
+  });
 }
