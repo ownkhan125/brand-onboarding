@@ -18,41 +18,57 @@ function formatValue(v) {
 }
 
 const DEFAULT_SUMMARY = [
-  { section: "Basics", entries: [
-    ["Brand Type", "brandType"],
-    ["Full Legal Name", "fullName"],
-    ["Office", "office"],
-    ["State", "state"],
-    ["District", "district"],
-    ["Election Cycle", "cycle"],
-    ["Race Focus", "raceFocus"],
-    ["Candidate Type", "candidateType"],
-    ["Party", "party"],
+  { section: "Client Basics", entries: [
+    ["Full Name", "fullName"],
+    ["Business Name", "businessName"],
+    ["Email", "email"],
+    ["Phone", "phone"],
+    ["Website", "website"],
+    ["Location", "location"],
   ]},
-  { section: "Profile", entries: [
-    ["Backgrounds", "backgrounds"],
-    ["Priorities", "priorities"],
+  { section: "Business Category", entries: [
+    ["Category", "category"],
   ]},
-  { section: "Brand Core", entries: [
-    ["Archetype", "brandCore"],
+  { section: "Sub-Category", entries: [
+    ["Sub-Category", "subCategory"],
   ]},
-  { section: "Brand Direction", entries: [
-    ["Sub-Direction", "brandDirection"],
+  { section: "About the Business", entries: [
+    ["Description", "businessDescription"],
+    ["Unique Value", "uniqueValue"],
+    ["Years Established", "yearsEstablished"],
   ]},
-  { section: "Palette", entries: [
+  { section: "Audience & Goals", entries: [
+    ["Target Audience", "targetAudience"],
+    ["Brand Goals", "brandGoals"],
+    ["Competitors / Admired Brands", "competitors"],
+  ]},
+  { section: "Services Required", entries: [
+    ["Services", "servicesRequired"],
+    ["Timeline", "timeline"],
+    ["Budget", "budget"],
+  ]},
+  { section: "Brand Personality", entries: [
+    ["Traits", "personalityTraits"],
+    ["Voice", "brandVoice"],
+  ]},
+  { section: "Colour Palette", entries: [
     ["Palette", "palette"],
+    ["Custom Palette Notes", "paletteCustomInput"],
+    ["Colour Notes", "colorNotes"],
   ]},
-  { section: "Fonts", entries: [
+  { section: "Typography", entries: [
     ["Font Pair", "fontPair"],
+    ["Custom Typography Notes", "fontCustomInput"],
   ]},
-  { section: "Visual Identity", entries: [
+  { section: "Visual Style", entries: [
     ["Style", "visualStyle"],
     ["Notes", "visualNotes"],
   ]},
-  { section: "Logo", entries: [
-    ["Direction", "logoDirection"],
-    ["Upload", "logoUpload"],
-    ["Notes", "logoNotes"],
+  { section: "Logo & Assets", entries: [
+    ["Logo Direction", "logoDirection"],
+    ["Uploaded Logo", "logoUpload"],
+    ["Existing Assets", "existingAssets"],
+    ["Additional Notes", "additionalNotes"],
   ]},
 ];
 

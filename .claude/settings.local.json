@@ -44,7 +44,17 @@
       "Bash(PORT=3014 npm run *)",
       "Bash(curl -sf http://localhost:3014 -o /dev/null)",
       "Bash(NODE_PATH=\"C:/Users/General/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules\" TARGET_URL=http://localhost:3014 node \"C:\\\\Users\\\\General\\\\AppData\\\\Local\\\\Temp\\\\playwright-test-categories-e2e.js\")",
-      "Bash(NODE_PATH=\"C:/Users/General/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules\" node *)"
+      "Bash(NODE_PATH=\"C:/Users/General/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules\" node *)",
+      "Bash(node scripts/ghl-setup-custom-fields.mjs)",
+      "Bash(curl -s -X POST http://localhost:3000/api/onboarding/submit -H \"Content-Type: application/json\" -d '{\"answers\":{}}')",
+      "Bash(curl -s -X POST http://localhost:3000/api/onboarding/submit -H \"Content-Type: application/json\" --data-binary @scripts/smoke-payload.json)",
+      "Skill(playwright-skill)",
+      "Bash(export SKILL_DIR=\"C:/Users/General/Documents/GitHub/brand onboarding/.claude/skills/playwright-skill\")",
+      "Bash(HEADFUL=0 node \".claude/skills/playwright-skill/run.js\" scripts/playwright-political-submit.mjs)",
+      "Bash(node \".claude/skills/playwright-skill/run.js\" scripts/playwright-political-submit.js)",
+      "WebFetch(domain:nanolixdigitalwebsitecontent.vercel.app)",
+      "Bash(curl *)",
+      "Bash(TARGET_URL=http://localhost:3000 node *)"
     ]
   }
 }

@@ -1,78 +1,62 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Client Onboarding",
-  description: "Pick your category to begin the onboarding.",
+  title: "Nanolix Digital · Brand Onboarding",
+  description:
+    "Nanolix Digital brand onboarding — tell us about your brand and we'll ship it fast.",
 };
-
-const CATEGORIES = [
-  {
-    href: "/political",
-    title: "Political",
-    desc: "Candidates, parties, PACs, and political nonprofits.",
-  },
-  {
-    href: "/tech",
-    title: "Tech",
-    desc: "SaaS, consumer apps, AI products, dev tools, and platforms.",
-  },
-  {
-    href: "/food",
-    title: "Food",
-    desc: "Restaurants, cafés, bakeries, catering, and food products.",
-  },
-  {
-    href: "/fashion",
-    title: "Fashion",
-    desc: "Labels, designers, collections, accessories, and footwear.",
-  },
-  {
-    href: "/other",
-    title: "Other",
-    desc: "Anything that doesn't fit neatly into the categories above.",
-  },
-];
 
 export default function Page() {
   return (
     <main className="container-page py-16 md:py-24">
       <div className="max-w-2xl">
-        <span className="eyebrow">Client Onboarding</span>
+        <span className="eyebrow">Nanolix Digital · Brand Onboarding</span>
         <h1 className="mt-5 text-4xl md:text-6xl font-medium text-foreground tracking-tight">
-          Which best describes <span className="text-brand">your brand?</span>
+          Let's build a brand <span className="text-brand">that ships fast.</span>
         </h1>
         <p className="mt-4 text-base md:text-lg text-body max-w-xl">
-          Pick a category to begin. Every path is a full step-by-step intake — you can save
-          progress and come back later.
+          A short, step-by-step brief to scope your brand. Answer at your own pace —
+          progress saves automatically and you can come back later.
         </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link
+            href="/onboarding"
+            className="btn btn-primary py-3 px-6 text-sm"
+          >
+            Start onboarding
+            <svg viewBox="0 0 24 24" className="h-4 w-4 stroke-current fill-none" strokeWidth="2" aria-hidden>
+              <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+          <span className="text-xs text-muted">
+            Takes 5–8 minutes · 12 steps
+          </span>
+        </div>
       </div>
 
-      <div className="mt-10 md:mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORIES.map((c) => (
-          <Link
-            key={c.href}
-            href={c.href}
-            className="group relative rounded-[14px] border border-border bg-card p-6 md:p-7 transition-all duration-200 hover:border-white/25 hover:bg-[rgba(30,30,30,0.7)] focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+      <div className="mt-14 md:mt-20 grid gap-4 sm:grid-cols-3">
+        {[
+          {
+            title: "Brand Identity",
+            desc: "Logo systems, colour palettes, typography, and guidelines.",
+          },
+          {
+            title: "Websites & UI/UX",
+            desc: "Marketing sites, product UI, and e-commerce that convert.",
+          },
+          {
+            title: "Ships Fast",
+            desc: "Weeks, not months. Clear scope, tight iterations, real launches.",
+          },
+        ].map((c) => (
+          <div
+            key={c.title}
+            className="rounded-[14px] border border-border bg-card p-6"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 className="text-xl md:text-2xl font-medium text-foreground">
-                  {c.title}
-                </h2>
-                <p className="mt-2 text-sm text-body leading-relaxed">
-                  {c.desc}
-                </p>
-              </div>
-              <span
-                aria-hidden
-                className="mt-1 grid place-items-center h-8 w-8 shrink-0 rounded-full border border-border text-muted group-hover:text-brand group-hover:border-brand transition-colors"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 stroke-current fill-none" strokeWidth="2">
-                  <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-            </div>
-          </Link>
+            <h2 className="text-lg font-medium text-foreground">{c.title}</h2>
+            <p className="mt-2 text-sm text-body leading-relaxed">{c.desc}</p>
+          </div>
         ))}
       </div>
     </main>

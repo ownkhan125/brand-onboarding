@@ -10,6 +10,7 @@ export function TextField({
   onChange,
   required = false,
   multiline = false,
+  inputType = "text",
 }) {
   const El = multiline ? "textarea" : "input";
   return (
@@ -26,6 +27,7 @@ export function TextField({
       <El
         id={id}
         name={id}
+        type={multiline ? undefined : inputType}
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}

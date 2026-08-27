@@ -1,0 +1,44 @@
+{
+  "answers": {
+    "fullName": "Ada Lovelace Smoke",
+    "businessName": "Ada Studio Smoke",
+    "email": "ada.smoke+nanolix-2026-08-27@example.test",
+    "phone": "+1 555 010 0127",
+    "website": "https://adastudio.example",
+    "location": "London, UK",
+    "category": { "id": "services", "title": "Services / Agency" },
+    "subCategory": { "id": "Design / Creative Studio", "title": "Design / Creative Studio" },
+    "businessDescription": "A boutique design studio focused on brand identity and web.",
+    "uniqueValue": "Fewer, deeper engagements — strategy plus craft.",
+    "yearsEstablished": { "id": "1-3", "title": "1–3 years" },
+    "targetAudience": "Founders of Series A B2B SaaS in North America and Europe.",
+    "brandGoals": [
+      { "id": "Rebrand / refresh existing", "title": "Rebrand / refresh existing" },
+      { "id": "Raise perceived quality", "title": "Raise perceived quality" }
+    ],
+    "competitors": "Pentagram, Ragged Edge, Metalab.",
+    "servicesRequired": [
+      { "id": "identity",   "title": "Full Brand Identity" },
+      { "id": "guidelines", "title": "Brand Guidelines" },
+      { "id": "website",    "title": "Website Design" }
+    ],
+    "timeline": { "id": "1–2 months", "title": "1–2 months" },
+    "budget": { "id": "$7k – $15k", "title": "$7k – $15k" },
+    "personalityTraits": [
+      { "id": "Modern",     "title": "Modern" },
+      { "id": "Premium",    "title": "Premium" },
+      { "id": "Trustworthy","title": "Trustworthy" }
+    ],
+    "brandVoice": { "id": "authoritative", "title": "Authoritative" },
+    "palette": { "id": "custom", "name": "Custom" },
+    "paletteCustomInput": "Primary #0B0E14 with a warm ochre accent #C9A227 and cream #EFEAE0.",
+    "colorNotes": "Avoid pure black — always use #0B0E14.",
+    "fontPair": { "id": "other", "name": "Other" },
+    "fontCustomInput": "Söhne for display, Söhne Buch for body — Inter as fallback.",
+    "visualStyle": { "id": "minimal", "title": "Minimal Editorial" },
+    "visualNotes": "Editorial grid, generous whitespace, restrained motion.",
+    "logoDirection": { "id": "combo", "title": "Icon + Wordmark" },
+    "existingAssets": "Legacy wordmark + brand book in Drive: https://drive.example/ada-brand",
+    "additionalNotes": "Founder is fluent in design — expects strategic reasoning, not decoration."
+  }
+}

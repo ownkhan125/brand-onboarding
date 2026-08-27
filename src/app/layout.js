@@ -14,8 +14,9 @@ const displayFont = Space_Grotesk({
 });
 
 export const metadata = {
-  title: "Client Onboarding",
-  description: "Step-by-step intake to scope your project and start work.",
+  title: "Nanolix Digital · Brand Onboarding",
+  description:
+    "The UI/UX agency that ships fast — brand onboarding to scope your project and start work.",
 };
 
 export default function RootLayout({ children }) {
